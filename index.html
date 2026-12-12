@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huerto Vecinal - Comunidad Verde</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- PANTALLA DE SELECCIÓN INICIAL (Responsive Grid) -->
+    <section id="selector-segmento" class="pantalla-seleccion">
+        <div class="contenedor-seleccion">
+            <div class="logo-intro">
+                <i class="ph-fill ph-plant"></i>
+                <h1>Huerto Vecinal</h1>
+            </div>
+            <p class="subtitulo-intro">Cuéntanos un poco sobre ti para adaptar tu experiencia en la huerta:</p>
+            
+            <h2>¿De qué segmento eres?</h2>
+            
+            <div class="opciones-segmento">
+                <button class="btn-segmento" onclick="seleccionarSegmento(1)">
+                    <i class="ph ph-seedling"></i>
+                    <div>
+                        <strong>Sin experiencia en huertos</strong>
+                        <span>Quiero aprender desde cero y conocer cómo funciona.</span>
+                    </div>
+                </button>
+
+                <button class="btn-segmento" onclick="seleccionarSegmento(2)">
+                    <i class="ph ph-clock"></i>
+                    <div>
+                        <strong>Con dificultad en los tiempos</strong>
+                        <span>Busco horarios flexibles y gestionar mis turnos rápidos.</span>
+                    </div>
+                </button>
+
+                <button class="btn-segmento" onclick="seleccionarSegmento(3)">
+                    <i class="ph ph-potted-plant"></i>
+                    <div>
+                        <strong>Con experiencia en huertos</strong>
+                        <span>Quiero ver los cultivos activos, sedes y aportar al grupo.</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="app-principal" class="app-container oculto">
+        
+        <!-- HEADER RESPONSIVE: Buscar, Navegación Desktop, Mi Perfil, Ayuda -->
+        <header class="top-bar">
+            <div class="top-bar-inner">
+                <div class="brand-mini" onclick="irAlInicio()">
+                    <i class="ph-fill ph-plant"></i>
+                    <span>Huerto Vecinal</span>
+                </div>
+
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar cultivos, sedes..." id="input-busqueda">
+                </div>
+
+                <!-- Navegación visible en escritorio -->
+                <nav class="desktop-nav">
+                    <button class="nav-link" onclick="mostrarAlerta('Abriendo vista general de Horarios')">
+                        <i class="ph ph-clock"></i> Horario
+                    </button>
+                    <button class="nav-link activo" onclick="irAlInicio()">
+                        <i class="ph-fill ph-house"></i> Home
+                    </button>
+                    <button class="nav-link" onclick="volverASeleccion()">
+                        <i class="ph ph-arrow-u-up-left"></i> Atrás
+                    </button>
+                </nav>
+
+                <div class="user-actions">
+                    <button class="icon-btn" onclick="mostrarAlerta('Abriendo Mi Perfil...')" title="Mi Perfil">
+                        <i class="ph ph-user-circle"></i>
+                        <span>Mi perfil</span>
+                    </button>
+                    <button class="icon-btn" onclick="mostrarAlerta('Centro de Ayuda del Huerto')" title="Ayuda">
+                        <i class="ph ph-question"></i>
+                        <span>Ayuda</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- VISTA SEGMENTO 1: PERSONA SIN EXPERIENCIA EN HUERTOS      -->
+        <!-- ========================================================= -->
+        <main id="vista-segmento-1" class="contenido-segmento grid-dos-columnas oculto">
+            
+            <!-- Bloque 1: Infórmate más -->
+            <section class="card">
+                <div class="card-header-verde">
+                    <h2><i class="ph ph-info"></i> Infórmate más</h2>
+                </div>
+                <div class="card-body">
+                    <p class="texto-destacado">¿No sabes nada de huertos? Resolvemos tus dudas cotidianas:</p>
+                    <ul class="lista-preguntas">
+                        <li><strong>¿Qué hacemos?</strong> Cultivamos alimentos orgánicos en comunidad, compartiendo el aprendizaje y la cosecha.</li>
+                        <li><strong>¿Nosotros somos...?</strong> Un grupo de vecinos apasionados por recuperar espacios verdes y enseñar desde cero, sin necesidad de herramientas propias.</li>
+                    </ul>
+                    <button class="btn-acento" onclick="mostrarAlerta('Mostrando guía básica para principiantes')">Saber más</button>
+                </div>
+            </section>
+
+            <!-- Bloque 2: Tu primer cultivo -->
+            <section class="card">
+                <div class="card-header-verde">
+                    <h2><i class="ph ph-sprout"></i> Tu primer cultivo</h2>
+                </div>
+                <div class="card-body">
+                    <h3>Conoce más sobre cómo empezar tu primer cultivo</h3>
+                    <p class="descripcion-suave">Descubre las huertas disponibles para iniciarte paso a paso.</p>
+                    <div class="imagen-contenedor">
+                        <img src="imagenes/primer-cultivo.jpg" alt="Persona plantando su primer cultivo">
+                        <span class="etiqueta-foto">Huertas de iniciación</span>
+                    </div>
+                    <button class="btn-acento" onclick="mostrarAlerta('Explorando guía de primer cultivo')">Saber más</button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ========================================================= -->
+        <!-- VISTA SEGMENTO 2: PERSONA CON DIFICULTAD EN LOS TIEMPOS   -->
+        <!-- ========================================================= -->
+        <main id="vista-segmento-2" class="contenido-segmento grid-dos-columnas oculto">
+            
+            <!-- Bloque 1: Horarios disponibles por sede -->
+            <section class="card">
+                <div class="card-header-verde">
+                    <h2><i class="ph ph-calendar-check"></i> Horarios disponibles por sede</h2>
+                </div>
+                <div class="card-body">
+                    <div class="imagen-contenedor">
+                        <img src="imagenes/horarios-sede.jpg" alt="Turnos flexibles en el huerto">
+                        <span class="etiqueta-foto">Turnos flexibles de 45 min y 1 hora</span>
+                    </div>
+                    <p class="descripcion-suave">Contamos con amplia disponibilidad de horarios de mañana y tarde para que participes a tu ritmo.</p>
+                    <button class="btn-acento" onclick="mostrarAlerta('Cargando calendario completo de sedes...')">Ver más</button>
+                </div>
+            </section>
+
+            <!-- Bloque 2: Ver tus horarios reservados -->
+            <section class="card tarjeta-reserva">
+                <div class="card-header-verde">
+                    <h2><i class="ph ph-bookmark-simple"></i> Ver tus horarios reservados</h2>
+                </div>
+                <div class="card-body">
+                    <div class="detalles-reserva">
+                        <div class="fila-dato">
+                            <span class="etiqueta">Sede:</span>
+                            <span class="valor">Parque Central - Sector Norte</span>
+                        </div>
+                        <div class="fila-dato">
+                            <span class="etiqueta">Hora:</span>
+                            <span class="valor">17:30 hrs</span>
+                        </div>
+                        <div class="fila-dato">
+                            <span class="etiqueta">Finaliza en:</span>
+                            <span class="valor">18:30 hrs (1 hora)</span>
+                        </div>
+                        <div class="fila-dato">
+                            <span class="etiqueta">Reserva:</span>
+                            <span class="estado-confirmado">
+                                Confirmada <i class="ph-fill ph-check-circle"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mensaje-grupo">
+                        <i class="ph-fill ph-users-three"></i>
+                        <p>¡Te esperamos en el cultivo! Tu grupo se llama <strong>Beteta</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ========================================================= -->
+        <!-- VISTA SEGMENTO 3: PERSONA CON EXPERIENCIA EN HUERTOS      -->
+        <!-- ========================================================= -->
+        <main id="vista-segmento-3" class="contenido-segmento oculto">
+            
+            <!-- Bloque 1: Huerto Vecinal Principal -->
+            <section class="card card-horizontal-desktop">
+                <div class="card-header-verde">
+                    <h2><i class="ph ph-tree"></i> Huerto Vecinal</h2>
+                </div>
+                <div class="card-body cuerpo-huerto-principal">
+                    <div class="imagen-contenedor">
+                        <img src="imagenes/huerto-vecinal.jpg" alt="Vista general del Huerto Vecinal">
+                    </div>
+                    <div class="info-huerto-principal">
+                        <h3>Gestión Comunitaria y Agroecología</h3>
+                        <p class="descripcion-suave">
+                            Espacio comunitario de producción agroecológica activa. Gestiona bancales avanzados, rotación de cultivos, compostaje y semillas criollas junto a otros cultivadores expertos.
+                        </p>
+                        <button class="btn-acento" onclick="mostrarAlerta('Ingresando al panel técnico del Huerto Vecinal')">Ir</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloque 2: Últimos cultivos del mes -->
+            <section class="card">
+                <div class="card-body">
+                    <h3>Últimos cultivos del mes</h3>
+                    <div class="grid-cultivos">
+                        
+                        <div class="item-cultivo">
+                            <img src="imagenes/tomates.jpg" alt="Tomates orgánicos">
+                            <div class="info-cultivo">
+                                <strong>Tomates Cherry & Perita</strong>
+                                <span>Hecho por el grupo: <em>Raíces del Sur</em></span>
+                            </div>
+                        </div>
+
+                        <div class="item-cultivo">
+                            <img src="imagenes/lechugas.jpg" alt="Lechugas hidropónicas y en tierra">
+                            <div class="info-cultivo">
+                                <strong>Lechugas y Hojas Verdes</strong>
+                                <span>Hecho por el grupo: <em>Tierra Fértil</em></span>
+                            </div>
+                        </div>
+
+                        <div class="item-cultivo">
+                            <img src="imagenes/zanahorias.jpg" alt="Zanahorias frescas">
+                            <div class="info-cultivo">
+                                <strong>Zanahorias y Rábanos</strong>
+                                <span>Hecho por el grupo: <em>Semilla Viva</em></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BARRA DE NAVEGACIÓN INFERIOR (Solo móvil/tablet pequeña) -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" onclick="mostrarAlerta('Abriendo vista general de Horarios')">
+                <i class="ph ph-clock"></i>
+                <span>Horario</span>
+            </button>
+            <button class="nav-btn activo" onclick="irAlInicio()">
+                <i class="ph-fill ph-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" onclick="volverASeleccion()">
+                <i class="ph ph-arrow-u-up-left"></i>
+                <span>Atrás</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <div id="toast" class="toast oculto"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
